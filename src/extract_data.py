@@ -8,6 +8,8 @@ import logging
 logging.basicConfig(level=logging.INFO)
 
 
+
+
 def extract_weather_data(url:str) -> list:
     response = requests.get(url)
     data = response.son()
