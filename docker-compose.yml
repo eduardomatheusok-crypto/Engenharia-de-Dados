@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:18
+    container_name: eng_dados_db
+    environment:
+      POSTGRES_USER: eduardo
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: engenharia_dados
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  app:
+    build: .
+    container_name: eng_dados_app
+    env_file:
+      - config/.env
+    depends_on:
+      - db
+    environment:
+      DB_USER: eduardo
+      DB_PASSWORD: 1234
+      DB_NAME: engenharia_dados
+      DB_HOST: db
+      DB_PORT: 5432
+    volumes:
+      - .:/app
+      - app_venv:/app/.venv
+    command: ["uv", "run", "--frozen", "python", "main.py", "--skip-extract"]
+
+volumes:
+  postgres_data:
+  app_venv:

@@ -1,33 +1,31 @@
-import requests
-import requests
+from __future__ import annotations
+
 import json
-from pathlib import Path
-
 import logging
+from pathlib import Path
+from typing import Any
 
-logging.basicConfig(level=logging.INFO)
+import requests
+
+from src.config import RAW_DATA_PATH
 
 
+logger = logging.getLogger(__name__)
 
 
-def extract_weather_data(url:str) -> list:
-    response = requests.get(url)
-    data = response.son()
+def extract_weather_data(url: str, output_path: Path = RAW_DATA_PATH) -> dict[str, Any]:
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
 
-    if response.status_code != 200:
-        logging.error("Erro na requisição")
-        return []
+    data = response.json()
+    if not isinstance(data, dict) or not data:
+        raise ValueError("OpenWeather returned an empty or invalid payload.")
 
-    if not data:
-        logging.error("Nenhum dado retornado")
-        return []
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
-    output_path = 'data/weather_data.json'
-    output_dir = Path(output_path).parent
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    with open(output_path, 'w') as f:
-        json.dump(data,f, indent=4)
-
-        logging.info("Arquivo salvo em {output_path}")
-        return data
+    logger.info("Raw data saved to %s", output_path)
+    return data

@@ -1,0 +1,46 @@
+{
+  "coord": {
+    "lon": -46.6361,
+    "lat": -23.5475
+  },
+  "weather": [
+    {
+      "id": 804,
+      "main": "Clouds",
+      "description": "overcast clouds",
+      "icon": "04d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 23.16,
+    "feels_like": 23.2,
+    "temp_min": 22.47,
+    "temp_max": 23.94,
+    "pressure": 1017,
+    "humidity": 64,
+    "sea_level": 1017,
+    "grnd_level": 927
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 5.81,
+    "deg": 250,
+    "gust": 5.81
+  },
+  "clouds": {
+    "all": 100
+  },
+  "dt": 1787771404,
+  "sys": {
+    "type": 2,
+    "id": 2082654,
+    "country": "BR",
+    "sunrise": 1787736195,
+    "sunset": 1787777637
+  },
+  "timezone": -10800,
+  "id": 3448439,
+  "name": "São Paulo",
+  "cod": 200
+}

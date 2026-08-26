@@ -1,7 +1,7 @@
 [project]
 name = "eng-dados"
 version = "0.1.0"
-description = "Add your description here"
+description = "Weather ETL project for OpenWeather data"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,3 +11,6 @@ dependencies = [
     "requests>=2.34.2",
     "sqlalchemy>=2.0.51",
 ]
+
+[project.scripts]
+eng-dados = "main:main"
