@@ -29,6 +29,24 @@ services:
       - app_venv:/app/.venv
     command: ["uv", "run", "--frozen", "python", "main.py", "--skip-extract"]
 
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: eng_dados_api
+    env_file:
+      - config/.env
+    depends_on:
+      - db
+    environment:
+      DB_USER: eduardo
+      DB_PASSWORD: 1234
+      DB_NAME: engenharia_dados
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "8000:8000"
+
 volumes:
   postgres_data:
   app_venv:
